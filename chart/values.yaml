@@ -225,21 +225,11 @@ podDisruptionBudget:
   minAvailable: 1
   # maxUnavailable: 1
 
-affinity:
-  nodeAffinity:
-    preferredDuringSchedulingIgnoredDuringExecution:
-      - weight: 1
-        preference:
-          matchExpressions:
-            - key: eks.amazonaws.com/capacityType
-              operator: NotIn
-              values:
-                - SPOT
-            - key: kubernetes.azure.com/scalesetpriority
-              operator: NotIn
-              values:
-                - spot
-            - key: cloud.google.com/gke-provisioning
-              operator: NotIn
-              values:
-                - spot
+# Whether to avoid scheduling on spot instances (AWS SPOT, Azure spot, GCP spot)
+# Set to true if you want to avoid spot instances
+# NOTE: This is ignored if you set a custom 'affinity' configuration below
+avoidSpotInstances: false
+
+# Custom affinity configuration for the loft deployment
+# If set, this takes full precedence over avoidSpotInstances
+affinity: {}
